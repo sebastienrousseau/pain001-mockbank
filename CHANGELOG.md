@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- A rules file with a double-quoted `\U` escape past U+10FFFF, such as
+  `"\Ueeeeeeee"`, escaped `load_rules` as `OverflowError` or a bare
+  `ValueError` from PyYAML's scanner instead of `Invalid rules YAML`.
+  The scheduled fuzz run of 2026-11-30 found it. The scanner's error
+  now becomes a YAML error, and the input joins the fuzz corpus as
+  `fuzz/corpus/rules-escape-overflow.yaml`.
+
 ## [0.0.91] - 2026-11-25
 
 ### Changed
