@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.0.92] - 2026-12-03
+
 ### Fixed
 
 - A rules file with a double-quoted `\U` escape past U+10FFFF, such as
@@ -15,6 +17,21 @@
 
 ### Changed
 
+- `KEYS.asc` trusts a third maintainer signing key,
+  `SHA256:YW6A305mrqvkDIkp1SY4E3K3kUlgnQx3vm3pSoYfu/0`
+  (ECDSA P-256, held in Secretive on rousseau-mb-neo), which signs
+  this release's commits and tag, so `git verify-tag` against
+  `KEYS.asc` succeeds for them.
+- Release 0.0.92 in lockstep with the pain001 suite. Apart from the
+  rules-file error above, the SFTP listener, the replies it writes
+  and the REST view are unchanged.
+- Require core pain001 0.0.92; the lock resolves its published
+  artifacts. The lock already meets the core's raised floors (pyyaml
+  6.0.4, fastapi 0.165.0), so no other package moves.
+- Suite Consistency pins the core's ecosystem check at `d1fa880`, the
+  pain001 0.0.92 release commit (was `83de54e`, 0.0.91), regenerated
+  from pain001's `scripts/render_ecosystem_workflows.py`. The check
+  now retries a registry rate limit or timeout instead of failing.
 - Dependencies, in place of Dependabot `#54` to `#59`:
 
   | Package | From | To | Where |
