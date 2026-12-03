@@ -28,6 +28,10 @@ _RULE = "rules:\n- if: total_amount > 1\n  reaction: reject\n"
         ("é" * 32769, "Rules exceed 64 KiB"),
         ("[", "Invalid rules YAML"),
         ("a: [", "Invalid rules YAML"),
+        # PyYAML passes a \U escape's value to chr() unchecked: past the
+        # C int range it raises OverflowError, past U+10FFFF ValueError.
+        ('rules: "\\Ueeeeeeee"', "Invalid rules YAML"),
+        ('rules: "\\U00110000"', "Invalid rules YAML"),
         ("rules: [!!str x]", "YAML references and tags are not supported"),
         ("rules: [&a {}, *a]", "YAML references and tags are not supported"),
         ("rules: [&a x]", "YAML references and tags are not supported"),

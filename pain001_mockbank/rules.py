@@ -47,7 +47,14 @@ class Rule:
 
 def _reject_references(text: str) -> None:
     """Refuse anchors, aliases and tags before the document is built."""
-    for token in yaml.scan(text):
+    try:
+        tokens = list(yaml.scan(text))
+    except (OverflowError, ValueError) as exc:
+        # PyYAML hands a \U escape's value to chr() unchecked: past
+        # U+10FFFF it raises ValueError, past the C int range
+        # OverflowError, instead of a YAMLError.
+        raise yaml.YAMLError("Invalid escape sequence") from exc
+    for token in tokens:
         if isinstance(
             token, (yaml.AliasToken, yaml.AnchorToken, yaml.TagToken)
         ):
