@@ -13,6 +13,21 @@
   now becomes a YAML error, and the input joins the fuzz corpus as
   `fuzz/corpus/rules-escape-overflow.yaml`.
 
+### Changed
+
+- Dependencies, in place of Dependabot `#54` to `#59`:
+
+  | Package | From | To | Where |
+  | :--- | :--- | :--- | :--- |
+  | ossf/scorecard-action | 2.5.0 | 2.6.0 | Scorecard workflow |
+  | github/codeql-action/upload-sarif | 4.39.3 | 4.39.5 | Scorecard workflow |
+  | ruff | 0.17.5 | 0.17.6 | dev group, poetry.lock |
+  | certifi | 2026.10.23 | 2026.11.20 | dev group, poetry.lock |
+  | pyyaml | 6.0.3 | 6.0.4 | dependencies, poetry.lock |
+  | poetry | 2.5.1 | 2.5.2 | requirements/poetry.txt, CI, devcontainer |
+
+  upload-sarif takes 4.39.5, one release past Dependabot's 4.39.4.
+
 ## [0.0.91] - 2026-11-25
 
 ### Changed
