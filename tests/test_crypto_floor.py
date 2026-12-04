@@ -29,6 +29,7 @@ async def _connect(tmp_path, **algorithms):
             username="synthetic",
             password="test-only-password",
             known_hosts=None,
+            config=None,
             **algorithms,
         ) as connection:
             return connection.get_extra_info("send_mac")

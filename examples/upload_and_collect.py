@@ -67,6 +67,9 @@ async def main() -> None:
                 username=USERNAME,
                 password=PASSWORD,
                 known_hosts=str(known_hosts),
+                # Not ~/.ssh/config: a developer's PasswordAuthentication no
+                # would refuse the mock bank's password login.
+                config=None,
             ) as connection:
                 async with connection.start_sftp_client() as client:
                     for n, amount in ((1, "100.00"), (2, "2000000.00")):
