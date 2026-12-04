@@ -115,14 +115,14 @@ files = [
 
 [[package]]
 name = "asyncssh"
-version = "2.24.1"
+version = "2.24.2"
 description = "AsyncSSH: Asynchronous SSHv2 client and server library"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "asyncssh-2.24.1-py3-none-any.whl", hash = "sha256:fc560b4f43be0f0c602d184783e5e3876f5d24d933a25359d86e5a50a5f46fe5"},
-    {file = "asyncssh-2.24.1.tar.gz", hash = "sha256:efcd36e9b35f79873535b06444a7c9b0a3c61d97081b208c7fdd3fd8a40f1eca"},
+    {file = "asyncssh-2.24.2-py3-none-any.whl", hash = "sha256:2e580c8a03a39f1d0e02b29b9cfd0a26ef8f0fd1c262dc5305ecd0e9a80d7db8"},
+    {file = "asyncssh-2.24.2.tar.gz", hash = "sha256:d55e313d66717a697d940f55adf5eeef7d740b4b7d177fe004212ee98e337bef"},
 ]
 
 [package.dependencies]
@@ -2654,4 +2654,4 @@ rest = ["fastapi", "opentelemetry-api", "uvicorn"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4"
-content-hash = "94706051fcf3c0115518cb3c3ae25b577cbead50d9fbc07ac475bc163e8c70e0"
+content-hash = "a577b7c7f6076cca48ae7aa836ab27be867ae7f8d7a6031ae2c5ea7064b8a927"
