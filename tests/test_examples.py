@@ -98,6 +98,7 @@ async def collect_reply(
                 username="synthetic",
                 password="test-only-password",
                 known_hosts=str(hosts),
+                config=None,
             )
             break
         except OSError:

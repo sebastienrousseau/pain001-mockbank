@@ -178,6 +178,7 @@ def test_sftp_roundtrip_under_one_second(tmp_path, staged, status):
                 username="synthetic",
                 password="test-only-password",
                 known_hosts=str(hosts),
+                config=None,
             ) as connection:
                 async with connection.start_sftp_client() as client:
                     payload = (
