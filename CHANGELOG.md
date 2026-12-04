@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.0.94] - Unreleased
+
 ## [0.0.93] - 2026-12-04
 
 ### Fixed
