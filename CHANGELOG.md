@@ -4,6 +4,42 @@
 
 ## [Unreleased]
 
+## [0.0.93] - 2026-12-04
+
+### Fixed
+
+- Five SFTP tests and the upload example failed on a machine whose
+  `~/.ssh/config` sets `PasswordAuthentication no` under `Host *`:
+  `asyncssh.connect` loads that file by default, so the client refused
+  the mock bank's password login. Every client connection to the mock
+  bank in the tests and the example now passes `config=None`, so the
+  user's SSH client configuration cannot break them.
+
+### Changed
+
+- Release 0.0.93 in lockstep with the pain001 suite. The SFTP
+  listener, the replies it writes and the REST view are unchanged.
+- Require core pain001 0.0.93; the lock resolves its published
+  artifacts. Its dependency floors are unchanged from 0.0.92, so no
+  other package moves.
+- SPDX headers, `CITATION.cff` and the package authors field name the
+  GitHub noreply address instead of a personal one, as the core does.
+  Signing identities are unchanged: `KEYS.asc` still names the address
+  the keys were issued for, so existing signed tags verify.
+- Suite Consistency pins the core's ecosystem check at `8d2058a`, the
+  pain001 0.0.93 release commit (was `d1fa880`, 0.0.92), regenerated
+  from pain001's `scripts/render_ecosystem_workflows.py`.
+- Dependencies, in place of Dependabot `#62` to `#67`:
+
+  | Package | From | To | Where |
+  | :--- | :--- | :--- | :--- |
+  | softprops/action-gh-release | 3.0.4 | 3.0.5 | Release workflow |
+  | sigstore/cosign-installer | 4.1.3 | 4.1.4 | Release workflow |
+  | filelock | 4.3.1 | 4.3.2 | dev group, poetry.lock |
+  | asyncssh | 2.24.1 | 2.24.2 | dependencies, poetry.lock |
+  | httpx | 0.28.1 | 0.29.0 | dev group, poetry.lock |
+  | uvicorn | 0.54.0 | 0.55.0 | rest extra, poetry.lock |
+
 ## [0.0.92] - 2026-12-03
 
 ### Fixed
