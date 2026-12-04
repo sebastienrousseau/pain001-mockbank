@@ -15,7 +15,7 @@ dynamic = [
 version = "0.0.92"
 description = "Synthetic SFTP payment acknowledgements for integration tests."
 readme = "README.md"
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 packages = [{include = "pain001_mockbank"}]
 include = [
     {path = "README.md", format = "sdist"},
