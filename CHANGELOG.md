@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.0.95] - Unreleased
+
 ## [0.0.94] - 2026-12-05
 
 ### Changed

@@ -12,7 +12,7 @@ dynamic = [
 ]
 
 [tool.poetry]
-version = "0.0.94"
+version = "0.0.95"
 description = "Synthetic SFTP payment acknowledgements for integration tests."
 readme = "README.md"
 authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
