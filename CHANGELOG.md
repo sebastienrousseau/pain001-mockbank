@@ -6,6 +6,15 @@
 
 ## [0.0.95] - Unreleased
 
+### Security
+
+- `requirements/poetry.txt`, the hash-pinned Poetry set for the image
+  build and the fuzz job, moves filelock 4.2.9 to 4.3.3, and
+  `requirements/poetry.in` requires `filelock>=4.3.0`, so none of the
+  30 advisories published against older filelock releases (5 medium,
+  25 low, GHSA-22wc-j8c9-7gxg among them) can resolve. Supersedes
+  Dependabot #71.
+
 ## [0.0.94] - 2026-12-05
 
 ### Changed
