@@ -4,7 +4,18 @@
 
 ## [Unreleased]
 
-## [0.0.94] - Unreleased
+## [0.0.94] - 2026-12-05
+
+### Changed
+
+- Release 0.0.94 in lockstep with the pain001 suite. The SFTP
+  listener, the replies it writes and the REST view are unchanged.
+- Require core pain001 0.0.94; the lock resolves its published
+  artifacts. The core changes nothing beyond its version, so no other
+  package moves.
+- Suite Consistency pins the core's ecosystem check at `ab0d84c`, the
+  pain001 0.0.94 release commit (was `8d2058a`, 0.0.93), regenerated
+  from pain001's `scripts/render_ecosystem_workflows.py`.
 
 ## [0.0.93] - 2026-12-04
 
