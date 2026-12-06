@@ -4,3 +4,6 @@
 #   uv pip compile --generate-hashes --universal --python-version 3.11 \
 #     requirements/poetry.in -o requirements/poetry.txt
 poetry==2.5.2
+# filelock below 4.3.0 is affected by 30 advisories (GHSA-22wc-j8c9-7gxg
+# and others); keep every affected version from resolving.
+filelock>=4.3.0

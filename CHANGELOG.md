@@ -4,6 +4,28 @@
 
 ## [Unreleased]
 
+## [0.0.95] - 2026-12-06
+
+### Changed
+
+- Release 0.0.95 in lockstep with the pain001 suite. The SFTP
+  listener, the replies it writes and the REST view are unchanged.
+- Require core pain001 0.0.95; the lock resolves its published
+  artifacts. The core changes nothing beyond its version, so no other
+  package moves.
+- Suite Consistency pins the core's ecosystem check at `0926936`, the
+  pain001 0.0.95 release commit (was `ab0d84c`, 0.0.94), regenerated
+  from pain001's `scripts/render_ecosystem_workflows.py`.
+
+### Security
+
+- `requirements/poetry.txt`, the hash-pinned Poetry set for the image
+  build and the fuzz job, moves filelock 4.2.9 to 4.3.3, and
+  `requirements/poetry.in` requires `filelock>=4.3.0`, so none of the
+  30 advisories published against older filelock releases (5 medium,
+  25 low, GHSA-22wc-j8c9-7gxg among them) can resolve. Supersedes
+  Dependabot #71.
+
 ## [0.0.94] - 2026-12-05
 
 ### Changed
