@@ -1664,14 +1664,14 @@ files = [
 
 [[package]]
 name = "pain001"
-version = "0.0.95"
+version = "0.0.96"
 description = "Pain001 is a Python Library for Automating ISO 20022-Compliant Payment Files Using CSV Data."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "pain001-0.0.95-py3-none-any.whl", hash = "sha256:45ca2dd6796b40a2f6bd9229d5f2ce4e6cd22c9255c1ff3827f9ad3ede4f05ec"},
-    {file = "pain001-0.0.95.tar.gz", hash = "sha256:362c57926a89691541c8f4ba2eaa2b91a54a203f8ee9144cf299fa6faee5f236"},
+    {file = "pain001-0.0.96-py3-none-any.whl", hash = "sha256:20fd4915193979fde613c9079dca001569adf89364765ddf26fa410bf98cc1a5"},
+    {file = "pain001-0.0.96.tar.gz", hash = "sha256:672e956c741f0260336f915b5de2795baef1174581da65df52879de488192099"},
 ]
 
 [package.dependencies]
@@ -1684,17 +1684,17 @@ rich = ">=15.0.0,<16"
 xmlschema = ">=4.3.2,<5.0.0"
 
 [package.extras]
-api = ["fastapi (>=0.165.0)", "opentelemetry-api (>=1.45.2,<2)", "uvicorn[standard] (>=0.54.0)"]
+api = ["fastapi (>=0.165.0)", "opentelemetry-api (>=1.45.2,<2)", "uvicorn[standard] (>=0.55.0)"]
 camt = ["camt053 (>=0.0.26,<1)"]
-fast = ["lxml (>=6.1.3,<7)"]
+fast = ["lxml (>=6.2.1,<7)"]
 gpg = ["python-gnupg (>=0.5.7,<1)"]
 lsp = ["pygls (>=2.1,<3)"]
 mcp = ["mcp (>=2.3.0,<3)"]
 otel = ["certifi (>=2026.10.19)", "opentelemetry-api (>=1.45.2,<2)", "opentelemetry-exporter-otlp-proto-http (>=1.45.2,<2)", "opentelemetry-sdk (>=1.45.2,<2)"]
 parquet = ["pyarrow (>=26.0.1,<27.0.0)"]
-redis = ["redis (>=8.1.0,<9)"]
+redis = ["redis (>=8.2.0,<9)"]
 rules = ["cel-python (>=0.5,<0.6)", "holidays (>=0.109,<1)"]
-sign = ["cryptography (>=50.0.2,<51)", "lxml (>=6.1.3,<7)"]
+sign = ["cryptography (>=50.0.2,<51)", "lxml (>=6.2.1,<7)"]
 upload = ["paramiko (>=5.1.0,<6)"]
 
 [[package]]
@@ -2654,4 +2654,4 @@ rest = ["fastapi", "opentelemetry-api", "uvicorn"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4"
-content-hash = "58874c89979cf6ed998b429684dee4d849e2ecfb6ae12ab6a35558122058f6c2"
+content-hash = "146f44266218765f3fa5af75be0ace0f83350550b31fe951dff09bef36a58aed"
