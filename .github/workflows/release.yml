@@ -160,7 +160,11 @@ jobs:
         env:
           DIGEST: ${{ steps.push.outputs.digest }}
         run: |
-          cosign sign --yes "${IMAGE}@${DIGEST}"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            cosign sign --yes "${IMAGE}@${DIGEST}" && break
+            if [ "$attempt" -eq 8 ]; then exit 1; fi
+            sleep 5
+          done
           echo "${IMAGE}:${VERSION}@${DIGEST}" > image.txt
 
       - name: Upload the image reference
