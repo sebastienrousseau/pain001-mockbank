@@ -42,8 +42,7 @@ STATIC_DEFAULTS = {
     "LICENSE_SPDX": "Apache-2.0 OR MIT",
     "LICENSE_URL_ENCODED": "Apache--2.0%20OR%20MIT",
     "REGISTRY_BADGE_IMAGE": "https://img.shields.io/badge/distribution-source%20only",
-    "API_DOCS_URL": "docs/usage.md",
-    "API_DOCS_BADGE_IMAGE": "https://img.shields.io/badge/docs-source-blue.svg",
+    "API_DOCS_BADGE_IMAGE": "https://img.shields.io/badge/docs-manual-blue",
     "ECOSYSTEM_LOGO": "python",
     "DOCS_LOGO": "readthedocs",
     "MIN_TOOLCHAIN_BADGE_LABEL": "Python-3.11%2B",
@@ -56,11 +55,12 @@ STATIC_DEFAULTS = {
         "No PyPI release has been published for this initial iteration."
     ),
     "REQUIREMENTS_CONTENT": (
-        "Python 3.11 or newer and Poetry. CI checks 3.11 to 3.15 "
-        "on Linux and macOS. See [toolchain policy](docs/POLICIES.md).\n\n"
+        "Python 3.11 or newer and Poetry. CI checks Python 3.11 to 3.15 "
+        "on Linux and 3.12 on macOS. See [toolchain policy](docs/POLICIES.md)."
+        "\n\n"
         "| Axis | Minimum toolchain | CI coverage | Policy |\n"
         "| :--- | :--- | :--- | :--- |\n"
-        "| Python | 3.11 | 3.11 to 3.15 (Linux, macOS) | "
+        "| Python | 3.11 | Python 3.11 to 3.15 on Linux and 3.12 on macOS | "
         "Raised only by documented maintainer decision |\n"
         "| Poetry | 2.0 | 2.5.2 (hash-pinned) | "
         "Locked in `poetry.lock` and `requirements/poetry.txt` |"
@@ -124,8 +124,10 @@ STATIC_DEFAULTS = {
     ),
     "LICENSE_CONTENT": (
         "Dual-licensed under [Apache-2.0](LICENSE-APACHE) OR "
-        "[MIT](LICENSE-MIT), at your option. "
-        "Dependencies retain their own licences."
+        "[MIT](LICENSE-MIT), at your option. See [LICENSE](LICENSE). "
+        "Dependencies retain their own licences.\n\n"
+        'Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" '
+        'rel="author">Sebastien Rousseau</a>.'
     ),
 }
 
@@ -150,7 +152,8 @@ def render() -> str:
         "REPO_SLUG": f"sebastienrousseau/{project}",
         # PyPI and other registries do not resolve relative image paths,
         # so the logo and demo GIF are served from cloudcdn.pro.
-        "LOGO_URL": "https://cloudcdn.pro/pain001/v1/logos/pain001.svg",
+        "API_DOCS_URL": f"https://sebastienrousseau.com/{project}/",
+        "LOGO_URL": f"https://cloudcdn.pro/{project}/v1/logos/{project}.svg",
         "CDN_PROJECT": project,
         "DEMO_VERSION": version,
         "REGISTRY_URL": repo,

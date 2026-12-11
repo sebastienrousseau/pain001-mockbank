@@ -104,7 +104,7 @@ def test_every_readme_image_is_an_absolute_https_url():
         for s in sources
         if urlparse(s).hostname == "raw.githubusercontent.com"
     ] == []
-    assert "https://cloudcdn.pro/pain001/v1/logos/pain001.svg" in sources
+    assert f"https://cloudcdn.pro/{NAME}/v1/logos/{NAME}.svg" in sources
     assert any(
         s.startswith(f"https://cloudcdn.pro/{NAME}/v1/images/demo-")
         for s in sources
