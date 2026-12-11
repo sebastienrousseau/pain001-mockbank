@@ -44,10 +44,9 @@ with _instrument:
     from pain001_mockbank.processor import make_reply
     from pain001_mockbank.rules import Rule, load_rules
 
+_BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).parent))
 EXAMPLE_RULES = load_rules(
-    (Path(__file__).parent / "corpus" / "rules-example.yaml").read_text(
-        encoding="utf-8"
-    )
+    (_BUNDLE_DIR / "corpus" / "rules-example.yaml").read_text(encoding="utf-8")
 )
 PAIN002 = "{urn:iso:std:iso:20022:tech:xsd:pain.002.001."
 

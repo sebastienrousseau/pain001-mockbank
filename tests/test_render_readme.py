@@ -7,6 +7,7 @@ import importlib.util
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 
@@ -98,7 +99,11 @@ def test_every_readme_image_is_an_absolute_https_url():
     sources = re.findall(r'<img src="([^"]+)"', text)
     assert sources
     assert [s for s in sources if not s.startswith("https://")] == []
-    assert [s for s in sources if "raw.githubusercontent.com" in s] == []
+    assert [
+        s
+        for s in sources
+        if urlparse(s).hostname == "raw.githubusercontent.com"
+    ] == []
     assert "https://cloudcdn.pro/pain001/v1/logos/pain001.svg" in sources
     assert any(
         s.startswith(f"https://cloudcdn.pro/{NAME}/v1/images/demo-")

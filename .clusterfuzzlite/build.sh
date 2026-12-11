@@ -5,7 +5,7 @@ cd "$SRC/pain001-mockbank"
 pip3 install .
 for fuzzer in fuzz/fuzz_*.py; do
   name="$(basename "$fuzzer" .py)"
-  compile_python_fuzzer "$fuzzer"
+  compile_python_fuzzer "$fuzzer" --add-data "fuzz/corpus/rules-example.yaml:corpus"
   if [ -d fuzz/corpus ]; then
     zip -jq "$OUT/${name}_seed_corpus.zip" fuzz/corpus/*
   fi
