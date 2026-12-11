@@ -4,6 +4,19 @@
 
 ## [Unreleased]
 
+## [0.0.97] - 2026-12-11
+
+### Added
+
+- Tier L3 portfolio compliance declaration (`.compliance.yml`), rendered HTML manual and AST API reference (`scripts/build_docs.py --strict`) deployed via GitHub Pages workflow (`.github/workflows/docs.yml`), link checking (`scripts/check_links.py`), architecture decision record (`docs/adr/0001-synthetic-sftp-boundary.md`), migration guide (`docs/MIGRATION.md`) and packager guide (`docs/packaging.md`).
+- Build-time roff manpage and bash/zsh/fish completions derived from the CLI parser (`scripts/generate_cli_assets.py`), `GNUmakefile` `PREFIX`/`DESTDIR` staged install contract, `pkg/` packaging recipes, CycloneDX 1.5 SBOM generator (`scripts/generate_sbom.py`) and reproducible build check (`scripts/check_reproducible.py`).
+- Public API breakage check (`scripts/check_api.py` and `api-baseline.json`), dependency baseline ratchet (`scripts/check_dependencies.py`, `dependency-baseline.json` and `docs/DEPENDENCIES.md`), ClusterFuzzLite integration (`.clusterfuzzlite/` and `.github/workflows/cflite-pr.yml`) and digest-pinned `.devcontainer/Dockerfile` CI smoke build.
+
+### Changed
+
+- Release 0.0.97 in lockstep with the pain001 suite. README logo and demo GIF load from `cloudcdn.pro`, with a minimum-toolchain policy table and link to the family implementation plan.
+- Fold Dependabot updates: `fastapi` 0.165.2 (#76), `uvicorn` 0.56.0 (#74), `opentelemetry-api` 1.46.1 (#77), `filelock` 4.3.3 (#75), `types-pyyaml` 6.0.12.20261206 (#78) and `actions/setup-node` 7.2.0 (#79).
+
 ## [0.0.96] - 2026-12-07
 
 ### Changed

@@ -9,6 +9,11 @@ releases do not receive them; upgrade to the latest release, which
 ships in lockstep with the core
 [`pain001`](https://github.com/sebastienrousseau/pain001) library.
 
+| Version | Supported? |
+| :--- | :--- |
+| `0.0.97` (latest) | Yes |
+| `<= 0.0.96` | No, upgrade |
+
 ## Reporting a vulnerability
 
 **Do not open a public issue for security reports.**

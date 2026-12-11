@@ -3,9 +3,13 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.complexipy_cache/
 .coverage
 htmlcov/
 dist/
+build/
+site/
 mailbox/
 mock_host_key*
 *.egg-info/
+.DS_Store

@@ -9,20 +9,75 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        python: ['3.11', '3.12', '3.13', '3.14', '3.15']
+        include:
+          - os: ubuntu-latest
+            python-version: '3.11'
+            label: 'check (3.11)'
+          - os: ubuntu-latest
+            python-version: '3.12'
+            label: 'check (3.12)'
+          - os: ubuntu-latest
+            python-version: '3.13'
+            label: 'check (3.13)'
+          - os: ubuntu-latest
+            python-version: '3.14'
+            label: 'check (3.14)'
+          - os: ubuntu-latest
+            python-version: '3.15'
+            label: 'check (3.15)'
+          - os: macos-latest
+            python-version: '3.12'
+            label: 'check (3.12, macos-latest)'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: ${{ matrix.python }}
+          python-version: ${{ matrix.python-version }}
       - run: pipx install poetry==2.5.2
       - run: poetry check --lock
       - run: poetry install --all-extras --no-interaction
-      - run: poetry run make check
-      - run: poetry run make sec
+      - name: Lint and format check (ruff check and ruff format)
+        run: poetry run make lint
+      - name: Type and complexity gates
+        run: |
+          poetry run make type
+          poetry run make complexity
+      - name: Run tests, Quick Start install snippet, fuzz corpus replay and 100% coverage gate
+        run: poetry run pytest
+      - name: Validate README template, linkcheck, API breakage (griffe-equivalent AST) and baselines
+        run: |
+          poetry run make docs
+          python3 scripts/build_docs.py --strict
+          python3 scripts/check_links.py
+          python3 scripts/check_api.py
+          python3 scripts/check_dependencies.py
+          python3 scripts/verify_versions.py
+          python3 scripts/release_notes.py check
+      - name: Verify GNUmakefile staged install, manpage, completions and reproducible build
+        run: |
+          make -f GNUmakefile DESTDIR=/tmp/stage install
+          test -f /tmp/stage/usr/local/share/man/man1/pain001-mockbank.1
+          python3 scripts/check_reproducible.py
+      - name: Security and dependency advisory audit (bandit and pip-audit)
+        run: poetry run make sec
+
+  devcontainer:
+    name: Devcontainer smoke build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build devcontainer image
+        run: docker build -f .devcontainer/Dockerfile .devcontainer
+
   container:
     needs: check
     runs-on: ubuntu-latest

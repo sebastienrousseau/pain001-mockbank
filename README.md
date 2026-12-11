@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-mockbank/main/docs/logo.svg" alt="pain001-mockbank logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="pain001-mockbank logo" width="128" />
 </p>
 
 <h1 align="center">pain001-mockbank</h1>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-mockbank/main/.github/demo.gif" alt="pain001-mockbank --help, then examples/upload_and_collect.py uploading two synthetic payments over SFTP and printing ACCP and RJCT" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-mockbank/v1/images/demo-0.0.97.gif" alt="pain001-mockbank --help, then examples/upload_and_collect.py uploading two synthetic payments over SFTP and printing ACCP and RJCT" width="100%" />
 </p>
 
 ---
@@ -71,7 +71,7 @@ Each pain001 suite release, from 0.0.81, publishes a versioned image for
 linux/amd64 and linux/arm64, signed with cosign and never moved:
 
 ```sh
-docker pull ghcr.io/sebastienrousseau/pain001-mockbank:0.0.96
+docker pull ghcr.io/sebastienrousseau/pain001-mockbank:0.0.97
 ```
 
 The release's `image.txt` names it by digest. Development images are
@@ -79,11 +79,18 @@ also published: `edge` moves on main/feature pushes after checks, and
 `sha-<full-commit-id>` addresses one commit. See [container configuration](docs/usage.md); explicit host keys,
 test credentials and mailbox storage are still required.
 
+From a source checkout, `make -f GNUmakefile DESTDIR=/tmp/stage install` stages the CLI wrapper, build-time generated manpage and shell completions. Because `pain001-mockbank` is pure Python rather than compiled native code, `musl` static binaries do not apply; distro recipes (`pkg/`) and Repology tracking status (not yet tracked in two or more distributions) are documented in [`docs/packaging.md`](docs/packaging.md).
+
 ---
 
 ## Requirements
 
-Python 3.11 or newer and Poetry. CI checks 3.11 to 3.15 on Linux. See [toolchain policy](docs/POLICIES.md).
+Python 3.11 or newer and Poetry. CI checks 3.11 to 3.15 on Linux and macOS. See [toolchain policy](docs/POLICIES.md).
+
+| Axis | Minimum toolchain | CI coverage | Policy |
+| :--- | :--- | :--- | :--- |
+| Python | 3.11 | 3.11 to 3.15 (Linux, macOS) | Raised only by documented maintainer decision |
+| Poetry | 2.0 | 2.5.2 (hash-pinned) | Locked in `poetry.lock` and `requirements/poetry.txt` |
 
 ---
 
@@ -187,13 +194,13 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
-[User manual](docs/usage.md) · [API and contract reference](docs/ARCHITECTURE.md) · [Developer guide](DEVELOPMENT.md) · [Family map](https://github.com/sebastienrousseau/pain001)
+[User manual](docs/usage.md) · [API and contract reference](docs/ARCHITECTURE.md) · [Migration guide](docs/MIGRATION.md) · [Packaging guide](docs/packaging.md) · [ADRs](docs/adr/0001-synthetic-sftp-boundary.md) · [Developer guide](DEVELOPMENT.md) · [Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md) · [Family map](https://github.com/sebastienrousseau/pain001)
 
 ---
 
 ## Stability guarantees
 
-Version 0.0.96, in lockstep with the pain001 suite. Maintainers open each next iteration explicitly, one 0.0.1 step at a time. Output changes and contract changes require review; no stable public API or deprecation window is promised yet. Toolchain-floor changes require a documented maintainer decision.
+Version 0.0.97, in lockstep with the pain001 suite. Maintainers open each next iteration explicitly, one 0.0.1 step at a time. Output changes and contract changes require review; no stable public API or deprecation window is promised yet. Toolchain-floor changes require a documented maintainer decision.
 
 ---
 

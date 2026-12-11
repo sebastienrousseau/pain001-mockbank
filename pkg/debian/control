@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+Source: pain001-mockbank
+Section: python
+Priority: optional
+Maintainer: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), dh-python, python3-all (>= 3.11), python3-poetry-core
+Standards-Version: 4.7.0
+Homepage: https://github.com/sebastienrousseau/pain001-mockbank
+
+Package: pain001-mockbank
+Architecture: all
+Depends: ${python3:Depends}, ${misc:Depends}
+Description: Synthetic SFTP payment acknowledgements for integration tests
+ Authenticated, bounded SFTP test fixture that accepts synthetic ISO 20022
+ pain.001 and pain.008 uploads and returns pain.002 status reports.

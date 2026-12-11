@@ -1,0 +1,90 @@
+{
+  "pain001_mockbank.processor.make_reply": [
+    "payload",
+    "rules"
+  ],
+  "pain001_mockbank.rules.Rule": [
+    "class"
+  ],
+  "pain001_mockbank.rules.Rule.matches": [
+    "total",
+    "countries"
+  ],
+  "pain001_mockbank.rules.load_rules": [
+    "text"
+  ],
+  "pain001_mockbank.server.Bank": [
+    "class"
+  ],
+  "pain001_mockbank.server.Bank.__init__": [
+    "root",
+    "rules",
+    "inbox=",
+    "outbox=",
+    "archive="
+  ],
+  "pain001_mockbank.server.Bank.publish": [
+    "path"
+  ],
+  "pain001_mockbank.server.PasswordServer": [
+    "class"
+  ],
+  "pain001_mockbank.server.PasswordServer.__init__": [
+    "username",
+    "password"
+  ],
+  "pain001_mockbank.server.PasswordServer.begin_auth": [
+    "username"
+  ],
+  "pain001_mockbank.server.PasswordServer.password_auth_supported": [],
+  "pain001_mockbank.server.PasswordServer.validate_password": [
+    "username",
+    "password"
+  ],
+  "pain001_mockbank.server.PaymentSFTP": [
+    "class"
+  ],
+  "pain001_mockbank.server.PaymentSFTP.__init__": [
+    "channel",
+    "bank"
+  ],
+  "pain001_mockbank.server.PaymentSFTP.close": [
+    "file_obj"
+  ],
+  "pain001_mockbank.server.PaymentSFTP.open": [
+    "path",
+    "pflags",
+    "attrs"
+  ],
+  "pain001_mockbank.server.PaymentSFTP.posix_rename": [
+    "oldpath",
+    "newpath"
+  ],
+  "pain001_mockbank.server.PaymentSFTP.remove": [
+    "path"
+  ],
+  "pain001_mockbank.server.PaymentSFTP.rename": [
+    "oldpath",
+    "newpath"
+  ],
+  "pain001_mockbank.server.PaymentSFTP.write": [
+    "file_obj",
+    "offset",
+    "data"
+  ],
+  "pain001_mockbank.server.main": [],
+  "pain001_mockbank.server.rest_app": [
+    "bank"
+  ],
+  "pain001_mockbank.server.run": [
+    "args"
+  ],
+  "pain001_mockbank.server.start_server": [
+    "bank",
+    "username",
+    "password",
+    "host_key",
+    "host=",
+    "port="
+  ]
+}
