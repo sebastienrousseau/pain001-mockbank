@@ -11,20 +11,18 @@ must appear as:
 * the "Version X.Y.Z, in lockstep" stability line in ``README.md``,
   rendered from ``scripts/render_readme.py``;
 * ``version`` in ``CITATION.cff``;
-* the ``pain001 >=`` floor in ``pyproject.toml``.
-
-The pain001 suite releases together at one version, core first, so the
-floor on the core is this version: a lower one lets an older core, and
-the older advisory floors it declares, resolve under this release.
-mockbank sat at ``pain001 >= 0.0.70`` while the suite moved to 0.0.80.
+* the ``pain001 >=`` floor in ``pyproject.toml`` (exact match on a tag
+  build or ``--tag``; exact match or the immediately preceding patch
+  while the next ``feat/vX.Y.Z`` branch is open before core publishes).
 
 Standard library only, so the workflow needs no install.
 
-Usage: python3 scripts/verify_versions.py
+Usage: python3 scripts/verify_versions.py [--tag]
 """
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
@@ -87,28 +85,44 @@ def _citation(root: Path, expected: str) -> list[str]:
     return [f"CITATION.cff: version is {found}"]
 
 
-def _pain001_floor(root: Path, expected: str) -> list[str]:
+def _allowed_floors(expected: str, strict_tag: bool) -> set[str]:
+    allowed = {expected}
+    if not strict_tag:
+        major, minor, patch = (int(part) for part in expected.split("."))
+        if patch > 0:
+            allowed.add(f"{major}.{minor}.{patch - 1}")
+    return allowed
+
+
+def _pain001_floor(
+    root: Path, expected: str, *, strict_tag: bool = False
+) -> list[str]:
     floors = _FLOOR.findall(_read(root, "pyproject.toml"))
     if not floors:
         return ["pyproject.toml: no pain001>= floor"]
+    allowed = _allowed_floors(expected, strict_tag)
     return [
         f"pyproject.toml: pain001>={floor}, the suite is at {expected}"
         for floor in floors
-        if floor != expected
+        if floor not in allowed
     ]
 
 
-def problems(root: Path = ROOT) -> list[str]:
+def problems(root: Path = ROOT, *, strict_tag: bool = False) -> list[str]:
     """Every restatement of the version that disagrees with pyproject."""
     expected = pyproject_version(root)
-    checks = (_dunder, _changelog, _readme, _citation, _pain001_floor)
-    return [problem for check in checks for problem in check(root, expected)]
+    checks = (_dunder, _changelog, _readme, _citation)
+    found = [problem for check in checks for problem in check(root, expected)]
+    found.extend(_pain001_floor(root, expected, strict_tag=strict_tag))
+    return found
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     """Compare every restatement of the version and report."""
+    args = sys.argv[1:] if argv is None else argv
+    strict_tag = "--tag" in args or os.environ.get("GITHUB_REF_TYPE") == "tag"
     expected = pyproject_version(ROOT)
-    found = problems(ROOT)
+    found = problems(ROOT, strict_tag=strict_tag)
     for problem in found:
         print(f"ERROR: {problem}")
     if found:

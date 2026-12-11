@@ -93,10 +93,38 @@ def test_a_stale_citation_fails(tree: Path) -> None:
 
 def test_a_pain001_floor_below_the_release_fails(tree: Path) -> None:
     """A floor below the suite lets an older core resolve."""
-    _rewrite(tree / "pyproject.toml", f'">={VERSION},<1"', '">=0.0.70,<1"')
+    _rewrite(tree / "pyproject.toml", f'">={VERSION},<1"', '">=0.0.30,<1"')
     assert _script().problems(tree) == [
-        f"pyproject.toml: pain001>=0.0.70, the suite is at {VERSION}"
+        f"pyproject.toml: pain001>=0.0.30, the suite is at {VERSION}"
     ]
+
+
+def test_prior_patch_floor_passes_on_branch_but_fails_on_tag(
+    tree: Path,
+) -> None:
+    """Pre-publish branches allow patch-1; tagged releases require equality."""
+    _rewrite(tree / "pyproject.toml", f'">={VERSION},<1"', '">=0.0.41,<1"')
+    script = _script()
+    assert script.problems(tree, strict_tag=False) == []
+    assert script.problems(tree, strict_tag=True) == [
+        f"pyproject.toml: pain001>=0.0.41, the suite is at {VERSION}"
+    ]
+
+
+def test_zero_patch_branch_requires_exact_floor(tree: Path) -> None:
+    """A x.y.0 version has no prior patch within the same minor line."""
+    for name in (
+        "pyproject.toml",
+        "pain001_mockbank/__init__.py",
+        "CHANGELOG.md",
+        "README.md",
+        "CITATION.cff",
+    ):
+        text = (tree / name).read_text(encoding="utf-8")
+        (tree / name).write_text(
+            text.replace(VERSION, "0.1.0"), encoding="utf-8"
+        )
+    assert _script().problems(tree, strict_tag=False) == []
 
 
 def test_a_missing_pain001_floor_fails(tree: Path) -> None:
@@ -124,7 +152,8 @@ def test_main_reports_ok(
 ) -> None:
     script = _script()
     monkeypatch.setattr(script, "ROOT", tree)
-    assert script.main() == 0
+    monkeypatch.delenv("GITHUB_REF_TYPE", raising=False)
+    assert script.main([]) == 0
     assert (
         capsys.readouterr().out
         == f"OK: every version source agrees on {VERSION}\n"
@@ -139,7 +168,7 @@ def test_main_reports_each_problem(
     script = _script()
     monkeypatch.setattr(script, "ROOT", tree)
     _rewrite(tree / "README.md", VERSION, "0.0.1")
-    assert script.main() == 1
+    assert script.main(["--tag"]) == 1
     assert capsys.readouterr().out == (
         "ERROR: README.md: stability section names version 0.0.1\n"
     )

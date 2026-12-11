@@ -57,15 +57,17 @@ jobs:
             echo "Version mismatch; aborting." >&2
             exit 1
           fi
-          python3 scripts/verify_versions.py
+          python3 scripts/verify_versions.py --tag
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       # Poetry and its build backend are hash-pinned (requirements/poetry.txt).
       - name: Install Poetry (hash-pinned)
         run: pip install --require-hashes -r requirements/poetry.txt
 
-      - name: Build sdist + wheel
-        run: poetry build --no-interaction
+      - name: Build sdist, wheel and CycloneDX SBOM
+        run: |
+          poetry build --no-interaction
+          python3 scripts/generate_sbom.py
 
       # Verify with: gh attestation verify <file> --repo sebastienrousseau/pain001-mockbank
       - name: Generate SLSA build provenance attestation

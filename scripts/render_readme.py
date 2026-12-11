@@ -57,7 +57,13 @@ STATIC_DEFAULTS = {
     ),
     "REQUIREMENTS_CONTENT": (
         "Python 3.11 or newer and Poetry. CI checks 3.11 to 3.15 "
-        "on Linux. See [toolchain policy](docs/POLICIES.md)."
+        "on Linux and macOS. See [toolchain policy](docs/POLICIES.md).\n\n"
+        "| Axis | Minimum toolchain | CI coverage | Policy |\n"
+        "| :--- | :--- | :--- | :--- |\n"
+        "| Python | 3.11 | 3.11 to 3.15 (Linux, macOS) | "
+        "Raised only by documented maintainer decision |\n"
+        "| Poetry | 2.0 | 2.5.2 (hash-pinned) | "
+        "Locked in `poetry.lock` and `requirements/poetry.txt` |"
     ),
     "ECOSYSTEM_OVERVIEW": (
         "This companion builds on the core pain001 library without "
@@ -98,7 +104,13 @@ STATIC_DEFAULTS = {
     "DOCUMENTATION_INDEX": (
         "[User manual](docs/usage.md) · "
         "[API and contract reference](docs/ARCHITECTURE.md) · "
+        "[Migration guide](docs/MIGRATION.md) · "
+        "[Packaging guide](docs/packaging.md) · "
+        "[ADRs](docs/adr/0001-synthetic-sftp-boundary.md) · "
         "[Developer guide](DEVELOPMENT.md) · "
+        "[Implementation plan]("
+        "https://github.com/sebastienrousseau/pain001/blob/main/"
+        "docs/IMPLEMENTATION-PLAN.md) · "
         "[Family map](https://github.com/sebastienrousseau/pain001)"
     ),
     "STABILITY_CONTENT": (
@@ -137,11 +149,10 @@ def render() -> str:
         # Shields wants owner/repo for a workflow badge, without the host.
         "REPO_SLUG": f"sebastienrousseau/{project}",
         # PyPI and other registries do not resolve relative image paths,
-        # so the logo is served from the default branch.
-        "LOGO_URL": (
-            "https://raw.githubusercontent.com/"
-            f"sebastienrousseau/{project}/main/docs/logo.svg"
-        ),
+        # so the logo and demo GIF are served from cloudcdn.pro.
+        "LOGO_URL": "https://cloudcdn.pro/pain001/v1/logos/pain001.svg",
+        "CDN_PROJECT": project,
+        "DEMO_VERSION": version,
         "REGISTRY_URL": repo,
         "INSTALL_LIBRARY_SNIPPET": (
             f"git clone {repo}.git\ncd {project}\npoetry install --all-extras"

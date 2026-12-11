@@ -46,3 +46,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md).
 Fixes land on the latest release line. See [SECURITY.md](SECURITY.md)
 for the supported-version policy. pain001-mockbank requires Python 3.11
 or newer.
+
+| Version | Supported? |
+| :--- | :--- |
+| `0.0.97` (latest) | Yes |
+| `<= 0.0.96` | No, upgrade |
