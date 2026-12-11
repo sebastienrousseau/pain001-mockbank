@@ -924,15 +924,15 @@ docs = ["readthedocs-sphinx-search", "sphinx"]
 
 [[package]]
 name = "fastapi"
-version = "0.165.0"
+version = "0.165.2"
 description = "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
 optional = true
 python-versions = ">=3.11"
 groups = ["main"]
 markers = "extra == \"rest\""
 files = [
-    {file = "fastapi-0.165.0-py3-none-any.whl", hash = "sha256:896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b"},
-    {file = "fastapi-0.165.0.tar.gz", hash = "sha256:dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab"},
+    {file = "fastapi-0.165.2-py3-none-any.whl", hash = "sha256:152bb705f68001b485d84082cd542b33629515ec6c17038e4bc868581de8a8c1"},
+    {file = "fastapi-0.165.2.tar.gz", hash = "sha256:ffafd88c235d7b710f37f4192ad1cb66ec893ca58dc4af7df7d40914ea703f16"},
 ]
 
 [package.dependencies]
@@ -2654,4 +2654,4 @@ rest = ["fastapi", "opentelemetry-api", "uvicorn"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4"
-content-hash = "146f44266218765f3fa5af75be0ace0f83350550b31fe951dff09bef36a58aed"
+content-hash = "33629a38142bef69f2867e1936ed5694f4fef14b14a676a3910aad5ecf4ca8fb"
