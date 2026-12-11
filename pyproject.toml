@@ -31,7 +31,7 @@ asyncssh = ">=2.24.2,<3"
 pyyaml = ">=6.0.4,<7"
 defusedxml = ">=0.7,<1"
 fastapi = {version = ">=0.163.1,<1", optional = true}
-uvicorn = {version = ">=0.55.0,<1", optional = true}
+uvicorn = {version = ">=0.56.0,<1", optional = true}
 # fastapi requires opentelemetry-api; releases before 1.45.2 have
 # CVE-2026-126360.
 opentelemetry-api = {version = ">=1.45.2,<2", optional = true}
