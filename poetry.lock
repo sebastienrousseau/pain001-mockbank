@@ -1664,14 +1664,14 @@ files = [
 
 [[package]]
 name = "pain001"
-version = "0.0.97"
+version = "0.0.98"
 description = "Pain001 is a Python Library for Automating ISO 20022-Compliant Payment Files Using CSV Data."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "pain001-0.0.97-py3-none-any.whl", hash = "sha256:34c21a3d1213a69bd7f4627bb31f774313da805590952ea376f2fc37e42b2930"},
-    {file = "pain001-0.0.97.tar.gz", hash = "sha256:344b5119524a384e2f94cfdfb2c83be3d226447aea5d381df61456a4a6c3c376"},
+    {file = "pain001-0.0.98-py3-none-any.whl", hash = "sha256:99fc836818b207c1ff848920304768534aee990f5b8cc2b5dc070571bda4f662"},
+    {file = "pain001-0.0.98.tar.gz", hash = "sha256:9d3442a83f7d81b6d29a3dc4d0036ae1cb9d9df4be36f3473ce54f5d3b2832fd"},
 ]
 
 [package.dependencies]
@@ -2654,4 +2654,4 @@ rest = ["fastapi", "opentelemetry-api", "uvicorn"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4"
-content-hash = "bf33824f735833e9b06a6641a12046ce4a666dbbe24ebb6ab144b4d1a74124c5"
+content-hash = "4f92875fbb96306a0fa9c3fe6a621c321fbdf849b2650fe48390546bdf37efee"
