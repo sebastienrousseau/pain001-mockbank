@@ -42,7 +42,7 @@ def test_generate_cli_assets_extracts_server_flags() -> None:
     opts = mod.extract_options()
     flags = {o.flag for o in opts}
     assert {"--host-key", "--username", "--rules", "--rest-port"} <= flags
-    man = mod.render_manpage(opts, "0.0.97")
+    man = mod.render_manpage(opts, "0.0.98")
     assert ".TH PAIN001-MOCKBANK 1" in man
     comps = mod.render_completions(opts)
     assert set(comps) == {

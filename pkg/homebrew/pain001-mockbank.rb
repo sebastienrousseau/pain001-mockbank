@@ -6,8 +6,8 @@ class Pain001Mockbank < Formula
 
   desc "Synthetic SFTP payment acknowledgements for pain001 integration tests"
   homepage "https://github.com/sebastienrousseau/pain001-mockbank"
-  url "https://github.com/sebastienrousseau/pain001-mockbank/archive/refs/tags/v0.0.97.tar.gz"
-  version "0.0.97"
+  url "https://github.com/sebastienrousseau/pain001-mockbank/archive/refs/tags/v0.0.98.tar.gz"
+  version "0.0.98"
   license any_of: ["Apache-2.0", "MIT"]
 
   depends_on "python@3.12"

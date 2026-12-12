@@ -16,7 +16,7 @@
         in {
           default = pkgs.python312Packages.buildPythonApplication {
             pname = "pain001-mockbank";
-            version = "0.0.97";
+            version = "0.0.98";
             pyproject = true;
             src = ./../..;
             build-system = [ pkgs.python312Packages.poetry-core ];

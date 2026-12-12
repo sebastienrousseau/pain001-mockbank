@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 Name:           pain001-mockbank
-Version:        0.0.97
+Version:        0.0.98
 Release:        1%{?dist}
 Summary:        Synthetic SFTP payment acknowledgements for integration tests
 License:        Apache-2.0 OR MIT

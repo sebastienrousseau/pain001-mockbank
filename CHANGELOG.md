@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [0.0.98] - 2026-12-11
+
+### Changed
+
+- Release 0.0.98 in lockstep with the pain001 suite. The SFTP listener, rule evaluator, `pain.002` reply delegation and optional REST history view are unchanged.
+- Upgrade `README.md` (`docs/readme-values.json` and `scripts/render_readme.py`) to project-specific `cloudcdn.pro/pain001-mockbank` logo and `demo-0.0.98.gif` assets, live manual badge and documentation table (`https://sebastienrousseau.com/pain001-mockbank/`), full 14-repository ecosystem matrix, six concrete capability rows, structured feature and limitation lists, explicit CI matrix coverage (`Python 3.11 to 3.15 on Linux and 3.12 on macOS`) and author copyright link.
+
 ## [0.0.97] - 2026-12-11
 
 ### Added
