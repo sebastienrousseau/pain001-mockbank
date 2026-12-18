@@ -202,7 +202,7 @@ jobs:
       # Titled "pain001-mockbank X.Y.Z" (no leading v), as the suite's
       # release invariants require.
       - name: Create GitHub release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           name: pain001-mockbank ${{ needs.build.outputs.version }}
           body_path: release_notes.md
