@@ -28,7 +28,7 @@ include = [
 python = ">=3.11,<4"
 pain001 = ">=0.0.98,<1"
 asyncssh = ">=2.24.2,<3"
-pyyaml = ">=6.0.4,<7"
+pyyaml = ">=6.0.5,<7"
 defusedxml = ">=0.7,<1"
 fastapi = {version = ">=0.165.2,<1", optional = true}
 uvicorn = {version = ">=0.56.0,<1", optional = true}
